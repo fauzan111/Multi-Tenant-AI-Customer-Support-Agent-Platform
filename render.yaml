@@ -1,0 +1,42 @@
+# Render blueprint (infrastructure-as-code).
+# Deploy: Render dashboard -> New -> Blueprint -> connect this repo. Render reads
+# this file and provisions the web service + a pgvector Postgres, then redeploys
+# on every push to main.
+#
+# The web service alone serves the whole product (signup / upload / chat / usage).
+# Celery/Redis are only needed for async batch work, so they're intentionally
+# omitted here to stay on the free tier.
+
+services:
+  - type: web
+    name: support-agent
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: prod
+      # Offline-friendly defaults so the live URL works with no secrets.
+      # Set ANTHROPIC_API_KEY in the Render dashboard for generated (vs
+      # extractive) answers, and flip EMBEDDING_PROVIDER=openai for better recall.
+      - key: EMBEDDING_PROVIDER
+        value: local
+      - key: LLM_PROVIDER
+        value: anthropic
+      - key: ANTHROPIC_API_KEY
+        sync: false            # set manually in the dashboard; never committed
+      - key: JWT_SECRET
+        generateValue: true    # Render generates and stores a strong secret
+      - key: DATABASE_URL
+        fromDatabase:
+          name: support-agent-db
+          property: connectionString
+
+databases:
+  - name: support-agent-db
+    plan: free
+    postgresMajorVersion: "16"
+    # The app runs CREATE EXTENSION IF NOT EXISTS vector on startup; Render's
+    # managed Postgres allows the pgvector extension.

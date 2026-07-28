@@ -105,6 +105,26 @@ curl -X POST localhost:8000/chat -H "Authorization: Bearer $TOKEN" \
   -d '{"message":"How long do I have to return something?","end_user_ref":"cust-1"}'
 ```
 
+## Deploy live (Render, one blueprint)
+
+The repo ships a [`render.yaml`](./render.yaml) blueprint. To get a public URL:
+
+1. Push to GitHub (already done).
+2. Render dashboard → **New → Blueprint** → connect this repo.
+3. Render reads `render.yaml`, provisions the **web service + a pgvector
+   Postgres**, generates `JWT_SECRET`, and deploys. Every push to `main`
+   auto-redeploys.
+4. (Optional) In the service's **Environment** tab, add `ANTHROPIC_API_KEY` for
+   LLM-generated answers and set `EMBEDDING_PROVIDER=openai` (+ `OPENAI_API_KEY`)
+   for production-quality recall. Without them it runs offline (local embedder +
+   extractive answers), so the URL works immediately.
+
+Your live docs land at `https://<service>.onrender.com/docs`.
+
+> Free-tier notes: the web service sleeps after ~15 min idle (first request wakes
+> it, ~30s cold start) and free Postgres expires after 90 days. Fine for a
+> portfolio demo; move to a paid tier for always-on.
+
 ## Production notes
 
 - **Confidence & the offline embedder** — the local `HashEmbedder` compresses

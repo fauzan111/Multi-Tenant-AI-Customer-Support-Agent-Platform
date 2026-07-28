@@ -28,7 +28,9 @@ def get_embedder_singleton() -> Embedder:
 @lru_cache
 def get_vector_store() -> VectorStore:
     s = get_settings()
-    if s.database_url.startswith("postgresql"):
+    # Matches postgres://, postgresql://, postgresql+psycopg2:// (managed hosts
+    # vary); anything else (SQLite in tests/local) uses the in-memory backend.
+    if s.database_url.startswith("postgres"):
         store = PgVectorStore(engine, dim=get_embedder_singleton().dim)
         store.ensure_schema()
         return store
