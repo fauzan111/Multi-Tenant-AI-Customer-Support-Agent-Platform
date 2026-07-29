@@ -1,5 +1,9 @@
 # Multi-Tenant AI Customer Support Agent Platform
 
+**🚀 Live demo: https://support-agent-mjo2.onrender.com/docs** — interactive API
+(try `POST /tenants/signup` → `/documents` → `/chat`). Runs offline, no login
+needed. First request may take ~30s to wake the free-tier instance.
+
 A genuinely multi-tenant SaaS support agent. Any business signs up, uploads its
 own knowledge base, and gets an agent that answers its customers' questions over
 **only that tenant's documents**, escalates to a human when retrieval confidence
