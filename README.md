@@ -6,7 +6,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-![Acme gets an answer from its returns policy. Globex asks the same question, has no documents, and is sent to a human](docs/demo.gif)
+![Acme gets an answer from its returns policy. Globex asks the same question, has no documents, and is sent to a human](demo.gif)
 
 *Acme uploads its policies and gets an answer about returns. Globex asks the same question, but Acme's documents are invisible to it, so the question goes to a human. Recorded in offline mode, with no API key.*
 
